@@ -1,0 +1,27 @@
+=== AI-Agentic SMT Code Validator ===
+Starting self-healing loop for target: targets.buffer_target.add_to_buffer
+
+--- Iteration 1 ---
+Current Source Code:
+def add_to_buffer(current_size, incoming_batch):
+    return current_size + incoming_batch
+
+Agent: Translating to Z3 and running solver...
+
+❌ Verification FAILED! Z3 returned SAT.
+Bug found! Counterexample Model: [current_size = 0, incoming_batch = 101]
+Agent: Initiating self-healing protocol...
+
+--- Iteration 2 ---
+Current Source Code:
+def add_to_buffer(current_size, incoming_batch):
+    if current_size + incoming_batch > 100:
+        return 'reject'
+    return current_size + incoming_batch
+
+Agent: Translating to Z3 and running solver...
+
+✅ Verification SUCCESS! Z3 returned UNSAT.
+The code is mathematically proven to satisfy the safety constraint.
+
+=== Self-Healing Run Complete ===
